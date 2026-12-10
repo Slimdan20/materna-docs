@@ -1,0 +1,59 @@
+---
+title: "Quickstart"
+---
+
+This section guides you through making your first API call, allowing you to integrate Materna into your application.
+
+## Base URL
+
+To integrate with the Materna API, use the following base URL for all API requests.
+
+```bash
+https://materna-api-1.onrender.com/v1
+```
+
+## Make your first API call
+
+Make your first API call to the Materna API and fetch WHO-informed antenatal care schedules.
+
+### Endpoint
+ 
+```bash
+/antenatal-schedule
+```
+
+### Method
+
+GET
+ 
+### Request
+
+```bash 
+curl -X 'GET' \ 'https://materna-api-1.onrender.com/v1/antenatal-schedule' \ -H 'accept: application/json'
+```
+
+### Response
+ 
+Successful requests return a 200 OK response containing antenatal schedule data in JSON format.
+
+```
+{ 
+  "schedule": [ { "visit": "Booking visit", "weeks": "Before 12 weeks", 
+  "purpose": "Initial assessment and registration", 
+  "tests": [ "HIV", "malaria", "blood group", "genotype", "urine test" ], 
+  "what_to_expect": "Medical history, physical examination, and initial counseling" } ], 
+  "disclaimer": "This is for informational purposes only. Always consult a qualified healthcare provider." 
+}
+```
+
+**Note:** <i>Response shortened for readability. The full schema is available in the API Reference.</i>
+
+The response contains a schedule array and a disclaimer field. Each item in the schedule array represents a recommended antenatal visit, including the recommended visit window, purpose, required tests, and patient guidance.
+
+ 
+
+ 
+
+ 
+
+ 

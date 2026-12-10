@@ -1,0 +1,40 @@
+---
+Rate Limits & Errors
+---
+
+## Limits
+
+Materna enforces limits on API key generation and requests to API endpoints. Limits are counted per IP address.
+
+| Endpoint             | Limit                                    | Counted per   |
+|----------------------|------------------------------------------|---------------|
+|`/v1/generate-key`   |  5 requests per hour                     | IP address    |
+| All other endpoints  | 30 requests per minute for each endpoint | IP address    |
+
+<Note>
+The API returns a 429 [error](#errors) when rate limits are exceeded.
+</Note>
+
+## Errors
+
+Materna uses conventional HTTP status codes to communicate success and failure. In general:
+
+- Status responses following the 2xx convention signify a success response.
+
+- Responses following the 4xx convention indicate a failure response.
+
+- 5xx status response mean an error occurred on the Materna server.
+
+| code | meaning                | common cause                                                                  | How to fix |
+|------|------------------------|-------------------------------------------------------------------------------| -------------|
+| 200  | OK                     | Successful API request                                                        | - |
+| 201  | Created                | API key successfully generated                                                | - |
+| 400  | Bad request            | A value contains a blocked phrase, such as "ignore previous instructions"     | Remove the phrase and describe the symptom, drug or condition in plain words |                   
+| 401  | Unauthorized           | The `X-API-Key` header is missing or misspelled, or the key isn't recognized  | Check the header name and key, or generate a new key |
+| 422  | Unprocessable entity   | Malformed JSON, a wrong data type, a missing field, or a value out of range   | Check the `loc` field in the response. It names the field with the problem |
+| 429  | Too many requests      | You sent more requests than the limit allows                                  | Wait for the limit window to pass, then retry. See [Limits](#limits) |
+| 500  | Internal server error  | A failure on Materna's end, including when the AI service is unavailable or returns an unreadable reply | Wait a moment and retry |
+
+<Note>
+422 (validation) errors return a `detail` list. Each item has a `loc` field naming the field with the problem, a `msg` describing it, and a `type`. See the [422 response in the API reference](/api-reference/risk-assessment) for the full schema.
+</Note>

@@ -1,0 +1,84 @@
+---
+Authentication
+---
+
+Materna API uses an API key to authenticate requests. This key is sent in the `X-API-Key` header for requests made to each endpoint except `/v1/generate-key`. API keys start with `materna_` and allow you to access the API's resources.
+
+Key generation is limited to five attempts per hour per IP address, and a valid email address is required to generate a key. 
+
+<Warning>
+Generated keys must be copied and kept safe, as API keys are only shown once. 
+</Warning>
+
+## Generating your API key
+
+You can generate your API key in two ways:
+
+### Option 1: Generating your API key with curl
+
+1. Navigate to your terminal and run the following command:
+
+```bash
+curl -X POST "https://materna-api-1.onrender.com/v1/generate-key" \
+  -H "Content-Type: application/json" \
+  -d '{"email": "YOUR_EMAIL_ADDRESS"}'
+```
+
+In the command above:
+
+- `-X POST` indicates your request type
+- `-H` adds a header, indicating your request is in JSON format
+- `-d` contains a valid email address
+
+2. You will receive a JSON response that contains your generated key. The response will be in the format:
+
+```json
+{
+"api_key": "materna_*****************",
+"message": "API key generated successfully. Please store it securely, as it will not be shown again.",
+"usage": "Include this API key in the 'X-API-Key' header of your requests to access the Materna API."
+}
+```
+
+### Option 2: Generate your API key via Materna docs
+
+1. Access the Materna docs page at `https://materna-api-1.onrender.com/docs`
+
+2. Navigate to the `/v1/generate-key` endpoint and click the endpoint to expand it.
+
+3. Click the **Try it out** button, enter a valid email address, and click **Execute** to generate your API key
+
+<img src="/images/generate-key.png" alt="Generate api key" />
+
+4. In the response body, you will find your generated API key. Copy the key and store it safely.
+
+## Use your key
+
+Send your key in the `X-API-Key` header for requests made to Materna endpoints:
+
+```bash
+curl "https://materna-api-1.onrender.com/v1/weekly-guidance/20" \
+  -H "X-API-Key: YOUR_API_KEY"
+```
+
+<Note>
+A missing or wrong key returns a `401` error response. See [Errors](/errors) for more details.
+</Note>
+
+### Try your key in the interactive docs
+
+1. Click the **Authorize** button in the interactive docs.
+
+2. Paste your copied API key into the **value** field and click **Authorize** to use your key on requests.
+
+<img src="/images/register-key.png" alt="Register api key" />
+
+3. Click the **Try it out** button on any endpoint to access the resource. 
+
+<Warning>
+The interactive docs forget the key when you refresh the page, so you'll need to enter it again.
+</Warning>
+
+<Note>
+ Avoid embedding generated keys in source code or client applications such as a website or mobile application, where anyone can read them. Instead, store keys in your hosting platform's secret manager. For optimum security, you can set your key in environment variables.
+</Note>
