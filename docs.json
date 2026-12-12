@@ -16,7 +16,7 @@
           "index",
           "quickstart",
           "authentication",
-          "rate limits & errors"
+          "limits"
         ]
       },
       {
@@ -24,7 +24,7 @@
         "pages": [
           "risk-assessment",
           "pregnancy-guidance",
-          "drug-safety",
+          "medication-safety",
           "antenatal-schedule",
           "medical-condition",
           "nutritional-guidance",
@@ -35,12 +35,14 @@
       {
         "group": "API Reference",
         "openapi": "https://materna-api-1.onrender.com/openapi.json"
+      },
+      {
+        "group": "Help and support",
+        "pages": [
+          "faq"
+        ]
       }
-    ],
-    "global": {
-      "anchors": [
-      ]
-    }
+    ]
   },
   "logo": {
     "light": "/logo/light.svg",

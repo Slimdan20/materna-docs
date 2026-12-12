@@ -8,47 +8,64 @@ This section guides you through making your first API call, allowing you to inte
 
 To integrate with the Materna API, use the following base URL for all API requests.
 
-```bash
+```text
 https://materna-api-1.onrender.com/v1
 ```
+## Get a key
+
+To make a request, generate an API key, as Materna requires one for users to access its resources.
+
+To generate an API key, navigate to your terminal and enter the following command:
+
+```bash
+curl -X POST "https://materna-api-1.onrender.com/v1/generate-key" \
+  -H "Content-Type: application/json" \
+  -d '{"email": "YOUR_EMAIL_ADDRESS"}'
+```
+
+<Note>
+The API requires a valid email to successfully generate an API key. Be sure to replace `YOUR_EMAIL_ADDRESS` with a valid email.
+</Note>
+
+A successful request will return a generated API key in the format below:
+
+```json
+{
+"api_key": "materna_*****************",
+"message": "API key generated successfully. Please store it securely, as it will not be shown again.",
+"usage": "Include this API key in the 'X-API-Key' header of your requests to access the Materna API."
+}
+```
+
+Copy the key and proceed to make a request.
 
 ## Make your first API call
 
-Make your first API call to the Materna API and fetch WHO-informed antenatal care schedules.
-
-### Endpoint
- 
-```bash
-/antenatal-schedule
-```
-
-### Method
-
-GET
- 
-### Request
+Make a request to the Materna API and fetch gestational age-based pregnancy guidance.
 
 ```bash 
-curl -X 'GET' \ 'https://materna-api-1.onrender.com/v1/antenatal-schedule' \ -H 'accept: application/json'
+curl -X 'GET' \
+  'https://materna-api-1.onrender.com/v1/weekly-guidance/20' \
+  -H 'accept: */*' \
+  -H 'X-API-Key: YOUR_API_KEY'
 ```
 
 ### Response
  
-Successful requests return a 200 OK response containing antenatal schedule data in JSON format.
+Successful requests return a `200 OK` response containing pregnancy guidance data in JSON format.
 
-```
-{ 
-  "schedule": [ { "visit": "Booking visit", "weeks": "Before 12 weeks", 
-  "purpose": "Initial assessment and registration", 
-  "tests": [ "HIV", "malaria", "blood group", "genotype", "urine test" ], 
-  "what_to_expect": "Medical history, physical examination, and initial counseling" } ], 
-  "disclaimer": "This is for informational purposes only. Always consult a qualified healthcare provider." 
+```json
+{
+  "week": 20,
+  "fetal_development": "Your baby is about 6.5 inches long and 10.5 ounces, developing fine hair, eyebrows, and taste buds, and can now hear sounds and respond to them.",
+  "maternal_changes": "You may notice the first flutters of movement (quickening), along with possible backaches, leg cramps, and increased appetite.",
+  "nutrition_tips": "Focus on iron‑rich foods, calcium, lean protein, and omega‑3s; stay hydrated and eat small, frequent meals to manage heartburn.",
+  "warning_signs": "Seek care for severe abdominal pain, vaginal bleeding, fluid leakage, sudden swelling, severe headache, or vision changes.",
+  "disclaimer": "This is for informational purposes only. Always consult a qualified healthcare provider."
 }
 ```
 
-**Note:** <i>Response shortened for readability. The full schema is available in the API Reference.</i>
-
-The response contains a schedule array and a disclaimer field. Each item in the schedule array represents a recommended antenatal visit, including the recommended visit window, purpose, required tests, and patient guidance.
+The response contains a `week`, `fetal_development`, `maternal_changes`, `nutrition_tips`, `warning_signs`, and a `disclaimer` field. You can see the [API reference page](/api-reference/weekly-guidance) for more details on the endpoint schema.
 
  
 
